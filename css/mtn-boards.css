@@ -1,0 +1,1149 @@
+/* ============================================================================
+   STAGE 03 · BOARDS MASTER SEMANTIC STUDIO STYLES (1:1 MapToNap Light Canvas)
+   ============================================================================ */
+
+.mtn-stage.boards-mode {
+  padding: 0;
+  overflow: hidden;
+  background: #f4f4f5;
+}
+
+.bd-rail-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e8413a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  margin-left: 4px;
+}
+
+/* Main 2-column Boards Workbench: 360px white left inspector + flexible stage */
+.bd-root {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  height: 100%;
+  width: 100%;
+  background: #f4f4f5;
+  color: #111318;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.bd-side {
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.bd-side-head {
+  padding: 14px 18px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #f1f2f5;
+}
+
+.bd-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #111318;
+}
+
+.bd-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e8413a;
+  box-shadow: 0 0 0 3px rgba(232, 65, 58, 0.16);
+}
+
+.bd-side-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bd-mini-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 14px;
+  border: 1px solid #e4e4e7;
+  background: #fafafa;
+  color: #27272a;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.bd-mini-btn:hover {
+  background: #f1f2f5;
+  border-color: #d4d4d8;
+}
+
+/* 4-Step Segmented Red Progress Bar */
+.bd-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px 18px 8px;
+  border-bottom: 1px solid #f1f2f5;
+}
+
+.bd-step-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 2px 7px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #71717a;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.14s ease;
+}
+
+.bd-step-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  right: 2px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #e4e4e7;
+  transition: background 0.16s ease;
+}
+
+.bd-step-btn.done::before {
+  background: #fca5a5;
+}
+
+.bd-step-btn.active {
+  color: #111318;
+  font-weight: 700;
+}
+
+.bd-step-btn.active::before {
+  background: #e8413a;
+}
+
+.bd-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Scrollable Inspector Body */
+.bd-side-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 20px;
+}
+
+.bd-h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #111318;
+  margin-bottom: 6px;
+}
+
+.bd-lead {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #52525b;
+  margin-bottom: 14px;
+}
+
+.bd-dropzone {
+  border: 1.5px dashed #d4d4d8;
+  border-radius: 14px;
+  background: #f9f9fb;
+  padding: 18px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  margin-bottom: 14px;
+}
+
+.bd-dropzone:hover,
+.bd-dropzone.dragover {
+  border-color: #e8413a;
+  background: #fff5f5;
+}
+
+.bd-dropzone-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd-dropzone-sub {
+  font-size: 11px;
+  color: #71717a;
+  margin-top: 3px;
+}
+
+.bd-role-guide {
+  border-top: 1px solid #f1f2f5;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bd-role-guide-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #71717a;
+  margin-bottom: 2px;
+}
+
+.bd-role-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.bd-role-row strong {
+  color: #18181b;
+  font-weight: 700;
+}
+
+.bd-role-row span {
+  color: #52525b;
+}
+
+/* Sticky Left Footer */
+.bd-side-foot {
+  padding: 12px 18px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bd-btn-back {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.bd-btn-back:hover {
+  background: #f4f4f5;
+}
+
+.bd-btn-next {
+  flex: 1;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  background: #111318;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bd-btn-next:hover {
+  background: #27272a;
+}
+
+.bd-btn-next:disabled {
+  background: #d4d4d8;
+  cursor: not-allowed;
+}
+
+.bd-btn-pdf {
+  flex: 1;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  background: #e8413a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(232, 65, 58, 0.28);
+  transition: all 0.15s ease;
+}
+
+.bd-btn-pdf:hover {
+  background: #dc2626;
+}
+
+/* Step 2 Options */
+.bd-group-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #71717a;
+  margin: 12px 0 7px;
+}
+
+.bd-count-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bd-count-card {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #e4e4e7;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.bd-count-card:hover {
+  border-color: #a1a1aa;
+}
+
+.bd-count-card.active {
+  border-color: #111318;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.bd-count-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bd-count-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111318;
+  width: 18px;
+  text-align: center;
+}
+
+.bd-count-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd-count-sub {
+  font-size: 11px;
+  color: #71717a;
+}
+
+.bd-rec-pill {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e8413a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.bd-seg-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bd-seg-btn {
+  flex: 1;
+  min-width: 62px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 17px;
+  border: 1px solid #e4e4e7;
+  background: #f4f4f5;
+  color: #3f3f46;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+
+.bd-seg-btn.active {
+  background: #ffffff;
+  border-color: #111318;
+  color: #111318;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+/* Step 4 Accordions */
+.bd-acc {
+  border-top: 1px solid #eceef2;
+  padding: 10px 0;
+}
+
+.bd-acc-head {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  color: #111318;
+}
+
+.bd-acc-head small {
+  font-weight: 500;
+  color: #71717a;
+  margin-left: 6px;
+  font-size: 11px;
+}
+
+.bd-acc-body {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bd-inp,
+.bd-textarea {
+  width: 100%;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: #f4f4f5;
+  color: #111318;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.bd-inp:focus,
+.bd-textarea:focus {
+  border-color: #111318;
+  background: #ffffff;
+}
+
+.bd-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.bd-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bd-chip {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 14px;
+  border: 1px solid #e4e4e7;
+  background: #f4f4f5;
+  color: #27272a;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+
+.bd-chip:hover {
+  background: #e4e4e7;
+}
+
+.bd-chip.active {
+  background: #111318;
+  border-color: #111318;
+  color: #ffffff;
+}
+
+.bd-swatches {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.bd-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.bd-swatch:hover {
+  transform: scale(1.1);
+}
+
+.bd-swatch.active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.8px #e8413a;
+}
+
+.bd-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #27272a;
+  padding: 2px 0;
+}
+
+.bd-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #d4d4d8;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  transition: background 0.16s ease;
+}
+
+.bd-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.16s ease;
+}
+
+.bd-switch.on {
+  background: #111318;
+}
+
+.bd-switch.on::after {
+  transform: translateX(16px);
+}
+
+.bd-slider-row {
+  display: grid;
+  grid-template-columns: 58px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #3f3f46;
+}
+
+.bd-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: #111318;
+}
+
+.bd-slider-row span:last-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: right;
+  color: #52525b;
+}
+
+/* Right Workspace Stage */
+.bd-stage {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 26px;
+  background: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Step 1: Staging Tray + Asset Cards */
+.bd-tray {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.bd-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.bd-tray-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111318;
+}
+
+.bd-tray-sub {
+  font-size: 11.5px;
+  color: #71717a;
+  margin-left: 8px;
+}
+
+.bd-tray-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.bd-tray-item {
+  flex: 0 0 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+}
+
+.bd-tray-thumb {
+  width: 112px;
+  height: 78px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  overflow: hidden;
+  position: relative;
+}
+
+.bd-tray-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bd-tray-add {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #111318;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.bd-tray-add:hover {
+  background: #e8413a;
+}
+
+.bd-tray-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #18181b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bd-tray-src {
+  font-size: 10px;
+  color: #71717a;
+}
+
+.bd-asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.bd-asset-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.bd-asset-thumb {
+  width: 100%;
+  height: 132px;
+  border-radius: 9px;
+  background: #f4f4f5;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.bd-asset-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bd-asset-del {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #e4e4e7;
+  background: rgba(255, 255, 255, 0.92);
+  color: #18181b;
+  font-size: 13px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.bd-asset-del:hover {
+  background: #e8413a;
+  color: #ffffff;
+  border-color: #e8413a;
+}
+
+.bd-asset-title-inp {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111318;
+  background: transparent;
+  outline: none;
+}
+
+.bd-asset-title-inp:hover,
+.bd-asset-title-inp:focus {
+  border-color: #d4d4d8;
+  background: #f9f9fb;
+}
+
+.bd-asset-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bd-role-pill {
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid #e4e4e7;
+  background: #f4f4f5;
+  color: #52525b;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bd-role-pill.active {
+  background: #111318;
+  border-color: #111318;
+  color: #ffffff;
+}
+
+/* Step 2: Live Deck Preview */
+.bd-deck-preview {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 8px;
+}
+
+.bd-preview-sheet {
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+}
+
+/* Step 3: 16 Layout Schemes Grid */
+.bd-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.bd-layout-card {
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
+}
+
+.bd-layout-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.bd-layout-card.active {
+  border-color: #e8413a;
+  box-shadow: 0 8px 24px rgba(232, 65, 58, 0.16);
+}
+
+.bd-layout-thumbs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f5;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 9px;
+  min-height: 132px;
+}
+
+.bd-layout-thumbs canvas {
+  max-height: 126px;
+  width: auto;
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.bd-layout-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bd-layout-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111318;
+}
+
+.bd-layout-arch {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  color: #52525b;
+}
+
+/* Step 4: Fine-tune Canvas Stage */
+.bd-stage-edit {
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 12px;
+  overflow: hidden;
+}
+
+.bd-ebar-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  z-index: 5;
+}
+
+.bd-ebar {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 22px;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.bd-ebar-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 16px;
+  border: none;
+  background: transparent;
+  color: #18181b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.bd-ebar-btn:hover {
+  background: #f4f4f5;
+}
+
+.bd-ebar-btn.active {
+  background: #111318;
+  color: #ffffff;
+}
+
+.bd-ebar-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.bd-canvas-outer {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 10px 0;
+}
+
+.bd-canvas-wrap {
+  position: relative;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16);
+  background: #ffffff;
+  line-height: 0;
+}
+
+.bd-main-canvas {
+  display: block;
+  cursor: default;
+}
+
+/* Floating Black Item Pill Toolbar */
+.bd-fbar {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #111318;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.bd-fbar button {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 13px;
+  border: none;
+  background: transparent;
+  color: #f4f4f5;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bd-fbar button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bd-fbar button.danger:hover {
+  background: #e8413a;
+}
+
+/* Inline Text Editor Overlay */
+.bd-inline-editor {
+  position: absolute;
+  z-index: 30;
+  border: 1.5px solid #e8413a;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #111318;
+  padding: 6px 8px;
+  outline: none;
+  font-family: inherit;
+  resize: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Bottom Filmstrip + Hint */
+.bd-bottom-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bd-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bd-strip-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  position: relative;
+}
+
+.bd-strip-thumb {
+  border-radius: 6px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  line-height: 0;
+}
+
+.bd-strip-card.active .bd-strip-thumb {
+  border-color: #111318;
+}
+
+.bd-strip-del {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: none;
+  background: #111318;
+  color: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+  place-items: center;
+}
+
+.bd-strip-card:hover .bd-strip-del {
+  display: grid;
+}
+
+.bd-strip-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: #3f3f46;
+}
+
+.bd-strip-new {
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px dashed #d4d4d8;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd-strip-new:hover {
+  border-color: #111318;
+}
+
+.bd-ehint {
+  font-size: 11px;
+  color: #71717a;
+  text-align: center;
+}
+
+/* Selected Layer Inspector Highlight Box */
+.bd-layer-box {
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bd-layer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  color: #111318;
+}
+
+/* Global Toast When Sending Diagrams to Boards */
+.bd-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 44px;
+  z-index: 1200;
+  background: rgba(17, 19, 24, 0.94);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  font-size: 12.5px;
+  animation: bdToastIn 0.2s ease;
+}
+
+@keyframes bdToastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bd-toast-go {
+  border: none;
+  background: #e8413a;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
